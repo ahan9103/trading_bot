@@ -1,0 +1,185 @@
+2026-05-04 19:02:01 - QuantBot - INFO - 🚀 [服務啟動] 正在初始化全市場標的同步程序...
+2026-05-04 19:02:01 - QuantBot - INFO - 📡 正在發送 API 請求至 FinMind (Dataset: TaiwanStockInfo)...
+2026-05-04 19:02:02 - QuantBot - INFO - 📥 成功獲取 API 回傳，共計 4095 筆標的資料。
+2026-05-04 19:02:06 - QuantBot - ERROR - ❌ 資料庫寫入失敗: (psycopg2.errors.UniqueViolation) duplicate key value violates unique constraint "ix_market_symbols_symbol"
+DETAIL:  Key (symbol)=(6165.TW) already exists.
+
+[SQL: INSERT INTO market_symbols (symbol, name, market, type) SELECT p0::VARCHAR, p1::VARCHAR, p2::VARCHAR, p3::VARCHAR FROM (VALUES (%(symbol__0)s, %(name__0)s, %(market__0)s, %(type__0)s, 0), (%(symbol__1)s, %(name__1)s, %(market__1)s, %(type__1)s, 1), ( ... 70343 characters truncated ... 1, p2, p3, sen_counter) ORDER BY sen_counter RETURNING market_symbols.id, market_symbols.id AS id__1]
+[parameters: {'symbol__0': '1902.TW', 'name__0': '台紙', 'type__0': 'Equity', 'market__0': 'TW', 'symbol__1': '5481.TW', 'name__1': '新華', 'type__1': 'Equity', 'market__1': 'TW', 'symbol__2': '3687.TW', 'name__2': '歐買尬', 'type__2': 'Equity', 'market__2': 'TW', 'symbol__3': '3629.TW', 'name__3': '地心引力', 'type__3': 'Equity', 'market__3': 'TW', 'symbol__4': '5450.TW', 'name__4': '寶聯通', 'type__4': 'Equity', 'market__4': 'TW', 'symbol__5': '6238.TW', 'name__5': '勝麗', 'type__5': 'Equity', 'market__5': 'TW', 'symbol__6': '00835B.TW', 'name__6': '第一金科技債10+', 'type__6': 'Equity', 'market__6': 'TW', 'symbol__7': '00837B.TW', 'name__7': '永豐15年金融債', 'type__7': 'Equity', 'market__7': 'TW', 'symbol__8': '00798B.TW', 'name__8': '國泰中企A級債7+', 'type__8': 'Equity', 'market__8': 'TW', 'symbol__9': '6497.TW', 'name__9': '亞獅康-KY', 'type__9': 'Equity', 'market__9': 'TW', 'symbol__10': '5349.TW', 'name__10': '先豐', 'type__10': 'Equity', 'market__10': 'TW', 'symbol__11': '01004T.TW', 'name__11': '土銀富邦R2', 'type__11': 'Equity', 'market__11': 'TW', 'symbol__12': '01003T.TW', 'name__12': '兆豐新光R1' ... 3900 parameters truncated ... 'type__987': 'Equity', 'market__987': 'TW', 'symbol__988': '5212.TW', 'name__988': '凌網', 'type__988': 'Equity', 'market__988': 'TW', 'symbol__989': '5211.TW', 'name__989': '蒙恬', 'type__989': 'Equity', 'market__989': 'TW', 'symbol__990': '5210.TW', 'name__990': '寶碩', 'type__990': 'Equity', 'market__990': 'TW', 'symbol__991': '5209.TW', 'name__991': '新鼎', 'type__991': 'Equity', 'market__991': 'TW', 'symbol__992': '5206.TW', 'name__992': '坤悅', 'type__992': 'Equity', 'market__992': 'TW', 'symbol__993': '5205.TW', 'name__993': '中茂', 'type__993': 'Equity', 'market__993': 'TW', 'symbol__994': '6207.TW', 'name__994': '雷科', 'type__994': 'Equity', 'market__994': 'TW', 'symbol__995': '5272.TW', 'name__995': '笙科', 'type__995': 'Equity', 'market__995': 'TW', 'symbol__996': '5274.TW', 'name__996': '信驊', 'type__996': 'Equity', 'market__996': 'TW', 'symbol__997': '5276.TW', 'name__997': '達輝-KY', 'type__997': 'Equity', 'market__997': 'TW', 'symbol__998': '5278.TW', 'name__998': '尚凡*', 'type__998': 'Equity', 'market__998': 'TW', 'symbol__999': '5348.TW', 'name__999': '正能量智能', 'type__999': 'Equity', 'market__999': 'TW'}]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+2026-05-04 19:02:06 - QuantBot - INFO - 🔌 資料庫連線已安全關閉。
+2026-05-04 19:02:06 - QuantBot - INFO - ✅ [Startup] 標的池資料庫同步成功
+2026-05-04 19:03:25 - QuantBot - INFO - 🚀 [啟動同步] 正在執行標的池差異比對...
+2026-05-04 19:03:27 - QuantBot - ERROR - ❌ 同步失敗: (psycopg2.errors.UniqueViolation) duplicate key value violates unique constraint "ix_market_symbols_symbol"
+DETAIL:  Key (symbol)=(6165.TW) already exists.
+
+[SQL: INSERT INTO market_symbols (symbol, name, market, type) VALUES (%(symbol__0)s, %(name__0)s, %(market__0)s, %(type__0)s), (%(symbol__1)s, %(name__1)s, %(market__1)s, %(type__1)s), (%(symbol__2)s, %(name__2)s, %(market__2)s, %(type__2)s), (%(symbol__3) ... 65271 characters truncated ... s, %(market__998)s, %(type__998)s), (%(symbol__999)s, %(name__999)s, %(market__999)s, %(type__999)s)]
+[parameters: {'name__0': '台紙', 'type__0': 'Equity', 'market__0': 'TW', 'symbol__0': '1902.TW', 'name__1': '新華', 'type__1': 'Equity', 'market__1': 'TW', 'symbol__1': '5481.TW', 'name__2': '歐買尬', 'type__2': 'Equity', 'market__2': 'TW', 'symbol__2': '3687.TW', 'name__3': '地心引力', 'type__3': 'Equity', 'market__3': 'TW', 'symbol__3': '3629.TW', 'name__4': '寶聯通', 'type__4': 'Equity', 'market__4': 'TW', 'symbol__4': '5450.TW', 'name__5': '勝麗', 'type__5': 'Equity', 'market__5': 'TW', 'symbol__5': '6238.TW', 'name__6': '第一金科技債10+', 'type__6': 'Equity', 'market__6': 'TW', 'symbol__6': '00835B.TW', 'name__7': '永豐15年金融債', 'type__7': 'Equity', 'market__7': 'TW', 'symbol__7': '00837B.TW', 'name__8': '國泰中企A級債7+', 'type__8': 'Equity', 'market__8': 'TW', 'symbol__8': '00798B.TW', 'name__9': '亞獅康-KY', 'type__9': 'Equity', 'market__9': 'TW', 'symbol__9': '6497.TW', 'name__10': '先豐', 'type__10': 'Equity', 'market__10': 'TW', 'symbol__10': '5349.TW', 'name__11': '土銀富邦R2', 'type__11': 'Equity', 'market__11': 'TW', 'symbol__11': '01004T.TW', 'name__12': '兆豐新光R1', 'type__12': 'Equity' ... 3900 parameters truncated ... 'market__987': 'TW', 'symbol__987': '5213.TW', 'name__988': '凌網', 'type__988': 'Equity', 'market__988': 'TW', 'symbol__988': '5212.TW', 'name__989': '蒙恬', 'type__989': 'Equity', 'market__989': 'TW', 'symbol__989': '5211.TW', 'name__990': '寶碩', 'type__990': 'Equity', 'market__990': 'TW', 'symbol__990': '5210.TW', 'name__991': '新鼎', 'type__991': 'Equity', 'market__991': 'TW', 'symbol__991': '5209.TW', 'name__992': '坤悅', 'type__992': 'Equity', 'market__992': 'TW', 'symbol__992': '5206.TW', 'name__993': '中茂', 'type__993': 'Equity', 'market__993': 'TW', 'symbol__993': '5205.TW', 'name__994': '雷科', 'type__994': 'Equity', 'market__994': 'TW', 'symbol__994': '6207.TW', 'name__995': '笙科', 'type__995': 'Equity', 'market__995': 'TW', 'symbol__995': '5272.TW', 'name__996': '信驊', 'type__996': 'Equity', 'market__996': 'TW', 'symbol__996': '5274.TW', 'name__997': '達輝-KY', 'type__997': 'Equity', 'market__997': 'TW', 'symbol__997': '5276.TW', 'name__998': '尚凡*', 'type__998': 'Equity', 'market__998': 'TW', 'symbol__998': '5278.TW', 'name__999': '正能量智能', 'type__999': 'Equity', 'market__999': 'TW', 'symbol__999': '5348.TW'}]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+Traceback (most recent call last):
+  File "C:\Users\Owner\Desktop\SProject\trading_bot\.venv\lib\site-packages\sqlalchemy\engine\base.py", line 2125, in _exec_insertmany_context
+    dialect.do_execute(
+  File "C:\Users\Owner\Desktop\SProject\trading_bot\.venv\lib\site-packages\sqlalchemy\engine\default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+psycopg2.errors.UniqueViolation: duplicate key value violates unique constraint "ix_market_symbols_symbol"
+DETAIL:  Key (symbol)=(6165.TW) already exists.
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Owner\Desktop\SProject\trading_bot\quant\data_sync.py", line 39, in sync_market_symbols
+    db.bulk_save_objects(new_objects)
+  File "C:\Users\Owner\Desktop\SProject\trading_bot\.venv\lib\site-packages\sqlalchemy\orm\session.py", line 4564, in bulk_save_objects
+    self._bulk_save_mappings(
+  File "C:\Users\Owner\Desktop\SProject\trading_bot\.venv\lib\site-packages\sqlalchemy\orm\session.py", line 4741, in _bulk_save_mappings
+    with util.safe_reraise():
+  File "C:\Users\Owner\Desktop\SProject\trading_bot\.venv\lib\site-packages\sqlalchemy\util\langhelpers.py", line 121, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\Owner\Desktop\SProject\trading_bot\.venv\lib\site-packages\sqlalchemy\orm\session.py", line 4730, in _bulk_save_mappings
+    bulk_persistence._bulk_insert(
+  File "C:\Users\Owner\Desktop\SProject\trading_bot\.venv\lib\site-packages\sqlalchemy\orm\bulk_persistence.py", line 222, in _bulk_insert
+    result = persistence._emit_insert_statements(
+  File "C:\Users\Owner\Desktop\SProject\trading_bot\.venv\lib\site-packages\sqlalchemy\orm\persistence.py", line 1048, in _emit_insert_statements
+    result = connection.execute(
+  File "C:\Users\Owner\Desktop\SProject\trading_bot\.venv\lib\site-packages\sqlalchemy\engine\base.py", line 1419, in execute
+    return meth(
+  File "C:\Users\Owner\Desktop\SProject\trading_bot\.venv\lib\site-packages\sqlalchemy\sql\elements.py", line 527, in _execute_on_connection
+    return connection._execute_clauseelement(
+  File "C:\Users\Owner\Desktop\SProject\trading_bot\.venv\lib\site-packages\sqlalchemy\engine\base.py", line 1641, in _execute_clauseelement
+    ret = self._execute_context(
+  File "C:\Users\Owner\Desktop\SProject\trading_bot\.venv\lib\site-packages\sqlalchemy\engine\base.py", line 1844, in _execute_context
+    return self._exec_insertmany_context(dialect, context)
+  File "C:\Users\Owner\Desktop\SProject\trading_bot\.venv\lib\site-packages\sqlalchemy\engine\base.py", line 2133, in _exec_insertmany_context
+    self._handle_dbapi_exception(
+  File "C:\Users\Owner\Desktop\SProject\trading_bot\.venv\lib\site-packages\sqlalchemy\engine\base.py", line 2363, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\Owner\Desktop\SProject\trading_bot\.venv\lib\site-packages\sqlalchemy\engine\base.py", line 2125, in _exec_insertmany_context
+    dialect.do_execute(
+  File "C:\Users\Owner\Desktop\SProject\trading_bot\.venv\lib\site-packages\sqlalchemy\engine\default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.IntegrityError: (psycopg2.errors.UniqueViolation) duplicate key value violates unique constraint "ix_market_symbols_symbol"
+DETAIL:  Key (symbol)=(6165.TW) already exists.
+
+[SQL: INSERT INTO market_symbols (symbol, name, market, type) VALUES (%(symbol__0)s, %(name__0)s, %(market__0)s, %(type__0)s), (%(symbol__1)s, %(name__1)s, %(market__1)s, %(type__1)s), (%(symbol__2)s, %(name__2)s, %(market__2)s, %(type__2)s), (%(symbol__3) ... 65271 characters truncated ... s, %(market__998)s, %(type__998)s), (%(symbol__999)s, %(name__999)s, %(market__999)s, %(type__999)s)]
+[parameters: {'name__0': '台紙', 'type__0': 'Equity', 'market__0': 'TW', 'symbol__0': '1902.TW', 'name__1': '新華', 'type__1': 'Equity', 'market__1': 'TW', 'symbol__1': '5481.TW', 'name__2': '歐買尬', 'type__2': 'Equity', 'market__2': 'TW', 'symbol__2': '3687.TW', 'name__3': '地心引力', 'type__3': 'Equity', 'market__3': 'TW', 'symbol__3': '3629.TW', 'name__4': '寶聯通', 'type__4': 'Equity', 'market__4': 'TW', 'symbol__4': '5450.TW', 'name__5': '勝麗', 'type__5': 'Equity', 'market__5': 'TW', 'symbol__5': '6238.TW', 'name__6': '第一金科技債10+', 'type__6': 'Equity', 'market__6': 'TW', 'symbol__6': '00835B.TW', 'name__7': '永豐15年金融債', 'type__7': 'Equity', 'market__7': 'TW', 'symbol__7': '00837B.TW', 'name__8': '國泰中企A級債7+', 'type__8': 'Equity', 'market__8': 'TW', 'symbol__8': '00798B.TW', 'name__9': '亞獅康-KY', 'type__9': 'Equity', 'market__9': 'TW', 'symbol__9': '6497.TW', 'name__10': '先豐', 'type__10': 'Equity', 'market__10': 'TW', 'symbol__10': '5349.TW', 'name__11': '土銀富邦R2', 'type__11': 'Equity', 'market__11': 'TW', 'symbol__11': '01004T.TW', 'name__12': '兆豐新光R1', 'type__12': 'Equity' ... 3900 parameters truncated ... 'market__987': 'TW', 'symbol__987': '5213.TW', 'name__988': '凌網', 'type__988': 'Equity', 'market__988': 'TW', 'symbol__988': '5212.TW', 'name__989': '蒙恬', 'type__989': 'Equity', 'market__989': 'TW', 'symbol__989': '5211.TW', 'name__990': '寶碩', 'type__990': 'Equity', 'market__990': 'TW', 'symbol__990': '5210.TW', 'name__991': '新鼎', 'type__991': 'Equity', 'market__991': 'TW', 'symbol__991': '5209.TW', 'name__992': '坤悅', 'type__992': 'Equity', 'market__992': 'TW', 'symbol__992': '5206.TW', 'name__993': '中茂', 'type__993': 'Equity', 'market__993': 'TW', 'symbol__993': '5205.TW', 'name__994': '雷科', 'type__994': 'Equity', 'market__994': 'TW', 'symbol__994': '6207.TW', 'name__995': '笙科', 'type__995': 'Equity', 'market__995': 'TW', 'symbol__995': '5272.TW', 'name__996': '信驊', 'type__996': 'Equity', 'market__996': 'TW', 'symbol__996': '5274.TW', 'name__997': '達輝-KY', 'type__997': 'Equity', 'market__997': 'TW', 'symbol__997': '5276.TW', 'name__998': '尚凡*', 'type__998': 'Equity', 'market__998': 'TW', 'symbol__998': '5278.TW', 'name__999': '正能量智能', 'type__999': 'Equity', 'market__999': 'TW', 'symbol__999': '5348.TW'}]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+2026-05-04 19:03:28 - QuantBot - INFO - ✅ [Startup] 標的池資料庫同步成功
+2026-05-04 19:04:29 - QuantBot - INFO - 🚀 [啟動同步] 正在執行標的池差異比對...
+2026-05-04 19:04:31 - QuantBot - ERROR - ❌ 同步失敗: (psycopg2.errors.UniqueViolation) duplicate key value violates unique constraint "ix_market_symbols_symbol"
+DETAIL:  Key (symbol)=(6165.TW) already exists.
+
+[SQL: INSERT INTO market_symbols (symbol, name, market, type) VALUES (%(symbol__0)s, %(name__0)s, %(market__0)s, %(type__0)s), (%(symbol__1)s, %(name__1)s, %(market__1)s, %(type__1)s), (%(symbol__2)s, %(name__2)s, %(market__2)s, %(type__2)s), (%(symbol__3) ... 65271 characters truncated ... s, %(market__998)s, %(type__998)s), (%(symbol__999)s, %(name__999)s, %(market__999)s, %(type__999)s)]
+[parameters: {'symbol__0': '1902.TW', 'name__0': '台紙', 'market__0': 'TW', 'type__0': 'Equity', 'symbol__1': '5481.TW', 'name__1': '新華', 'market__1': 'TW', 'type__1': 'Equity', 'symbol__2': '3687.TW', 'name__2': '歐買尬', 'market__2': 'TW', 'type__2': 'Equity', 'symbol__3': '3629.TW', 'name__3': '地心引力', 'market__3': 'TW', 'type__3': 'Equity', 'symbol__4': '5450.TW', 'name__4': '寶聯通', 'market__4': 'TW', 'type__4': 'Equity', 'symbol__5': '6238.TW', 'name__5': '勝麗', 'market__5': 'TW', 'type__5': 'Equity', 'symbol__6': '00835B.TW', 'name__6': '第一金科技債10+', 'market__6': 'TW', 'type__6': 'Equity', 'symbol__7': '00837B.TW', 'name__7': '永豐15年金融債', 'market__7': 'TW', 'type__7': 'Equity', 'symbol__8': '00798B.TW', 'name__8': '國泰中企A級債7+', 'market__8': 'TW', 'type__8': 'Equity', 'symbol__9': '6497.TW', 'name__9': '亞獅康-KY', 'market__9': 'TW', 'type__9': 'Equity', 'symbol__10': '5349.TW', 'name__10': '先豐', 'market__10': 'TW', 'type__10': 'Equity', 'symbol__11': '01004T.TW', 'name__11': '土銀富邦R2', 'market__11': 'TW', 'type__11': 'Equity', 'symbol__12': '01003T.TW', 'name__12': '兆豐新光R1' ... 3900 parameters truncated ... 'market__987': 'TW', 'type__987': 'Equity', 'symbol__988': '5212.TW', 'name__988': '凌網', 'market__988': 'TW', 'type__988': 'Equity', 'symbol__989': '5211.TW', 'name__989': '蒙恬', 'market__989': 'TW', 'type__989': 'Equity', 'symbol__990': '5210.TW', 'name__990': '寶碩', 'market__990': 'TW', 'type__990': 'Equity', 'symbol__991': '5209.TW', 'name__991': '新鼎', 'market__991': 'TW', 'type__991': 'Equity', 'symbol__992': '5206.TW', 'name__992': '坤悅', 'market__992': 'TW', 'type__992': 'Equity', 'symbol__993': '5205.TW', 'name__993': '中茂', 'market__993': 'TW', 'type__993': 'Equity', 'symbol__994': '6207.TW', 'name__994': '雷科', 'market__994': 'TW', 'type__994': 'Equity', 'symbol__995': '5272.TW', 'name__995': '笙科', 'market__995': 'TW', 'type__995': 'Equity', 'symbol__996': '5274.TW', 'name__996': '信驊', 'market__996': 'TW', 'type__996': 'Equity', 'symbol__997': '5276.TW', 'name__997': '達輝-KY', 'market__997': 'TW', 'type__997': 'Equity', 'symbol__998': '5278.TW', 'name__998': '尚凡*', 'market__998': 'TW', 'type__998': 'Equity', 'symbol__999': '5348.TW', 'name__999': '正能量智能', 'market__999': 'TW', 'type__999': 'Equity'}]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+Traceback (most recent call last):
+  File "C:\Users\Owner\Desktop\SProject\trading_bot\.venv\lib\site-packages\sqlalchemy\engine\base.py", line 2125, in _exec_insertmany_context
+    dialect.do_execute(
+  File "C:\Users\Owner\Desktop\SProject\trading_bot\.venv\lib\site-packages\sqlalchemy\engine\default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+psycopg2.errors.UniqueViolation: duplicate key value violates unique constraint "ix_market_symbols_symbol"
+DETAIL:  Key (symbol)=(6165.TW) already exists.
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Owner\Desktop\SProject\trading_bot\quant\data_sync.py", line 39, in sync_market_symbols
+    db.bulk_save_objects(new_objects)
+  File "C:\Users\Owner\Desktop\SProject\trading_bot\.venv\lib\site-packages\sqlalchemy\orm\session.py", line 4564, in bulk_save_objects
+    self._bulk_save_mappings(
+  File "C:\Users\Owner\Desktop\SProject\trading_bot\.venv\lib\site-packages\sqlalchemy\orm\session.py", line 4741, in _bulk_save_mappings
+    with util.safe_reraise():
+  File "C:\Users\Owner\Desktop\SProject\trading_bot\.venv\lib\site-packages\sqlalchemy\util\langhelpers.py", line 121, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\Owner\Desktop\SProject\trading_bot\.venv\lib\site-packages\sqlalchemy\orm\session.py", line 4730, in _bulk_save_mappings
+    bulk_persistence._bulk_insert(
+  File "C:\Users\Owner\Desktop\SProject\trading_bot\.venv\lib\site-packages\sqlalchemy\orm\bulk_persistence.py", line 222, in _bulk_insert
+    result = persistence._emit_insert_statements(
+  File "C:\Users\Owner\Desktop\SProject\trading_bot\.venv\lib\site-packages\sqlalchemy\orm\persistence.py", line 1048, in _emit_insert_statements
+    result = connection.execute(
+  File "C:\Users\Owner\Desktop\SProject\trading_bot\.venv\lib\site-packages\sqlalchemy\engine\base.py", line 1419, in execute
+    return meth(
+  File "C:\Users\Owner\Desktop\SProject\trading_bot\.venv\lib\site-packages\sqlalchemy\sql\elements.py", line 527, in _execute_on_connection
+    return connection._execute_clauseelement(
+  File "C:\Users\Owner\Desktop\SProject\trading_bot\.venv\lib\site-packages\sqlalchemy\engine\base.py", line 1641, in _execute_clauseelement
+    ret = self._execute_context(
+  File "C:\Users\Owner\Desktop\SProject\trading_bot\.venv\lib\site-packages\sqlalchemy\engine\base.py", line 1844, in _execute_context
+    return self._exec_insertmany_context(dialect, context)
+  File "C:\Users\Owner\Desktop\SProject\trading_bot\.venv\lib\site-packages\sqlalchemy\engine\base.py", line 2133, in _exec_insertmany_context
+    self._handle_dbapi_exception(
+  File "C:\Users\Owner\Desktop\SProject\trading_bot\.venv\lib\site-packages\sqlalchemy\engine\base.py", line 2363, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\Owner\Desktop\SProject\trading_bot\.venv\lib\site-packages\sqlalchemy\engine\base.py", line 2125, in _exec_insertmany_context
+    dialect.do_execute(
+  File "C:\Users\Owner\Desktop\SProject\trading_bot\.venv\lib\site-packages\sqlalchemy\engine\default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.IntegrityError: (psycopg2.errors.UniqueViolation) duplicate key value violates unique constraint "ix_market_symbols_symbol"
+DETAIL:  Key (symbol)=(6165.TW) already exists.
+
+[SQL: INSERT INTO market_symbols (symbol, name, market, type) VALUES (%(symbol__0)s, %(name__0)s, %(market__0)s, %(type__0)s), (%(symbol__1)s, %(name__1)s, %(market__1)s, %(type__1)s), (%(symbol__2)s, %(name__2)s, %(market__2)s, %(type__2)s), (%(symbol__3) ... 65271 characters truncated ... s, %(market__998)s, %(type__998)s), (%(symbol__999)s, %(name__999)s, %(market__999)s, %(type__999)s)]
+[parameters: {'symbol__0': '1902.TW', 'name__0': '台紙', 'market__0': 'TW', 'type__0': 'Equity', 'symbol__1': '5481.TW', 'name__1': '新華', 'market__1': 'TW', 'type__1': 'Equity', 'symbol__2': '3687.TW', 'name__2': '歐買尬', 'market__2': 'TW', 'type__2': 'Equity', 'symbol__3': '3629.TW', 'name__3': '地心引力', 'market__3': 'TW', 'type__3': 'Equity', 'symbol__4': '5450.TW', 'name__4': '寶聯通', 'market__4': 'TW', 'type__4': 'Equity', 'symbol__5': '6238.TW', 'name__5': '勝麗', 'market__5': 'TW', 'type__5': 'Equity', 'symbol__6': '00835B.TW', 'name__6': '第一金科技債10+', 'market__6': 'TW', 'type__6': 'Equity', 'symbol__7': '00837B.TW', 'name__7': '永豐15年金融債', 'market__7': 'TW', 'type__7': 'Equity', 'symbol__8': '00798B.TW', 'name__8': '國泰中企A級債7+', 'market__8': 'TW', 'type__8': 'Equity', 'symbol__9': '6497.TW', 'name__9': '亞獅康-KY', 'market__9': 'TW', 'type__9': 'Equity', 'symbol__10': '5349.TW', 'name__10': '先豐', 'market__10': 'TW', 'type__10': 'Equity', 'symbol__11': '01004T.TW', 'name__11': '土銀富邦R2', 'market__11': 'TW', 'type__11': 'Equity', 'symbol__12': '01003T.TW', 'name__12': '兆豐新光R1' ... 3900 parameters truncated ... 'market__987': 'TW', 'type__987': 'Equity', 'symbol__988': '5212.TW', 'name__988': '凌網', 'market__988': 'TW', 'type__988': 'Equity', 'symbol__989': '5211.TW', 'name__989': '蒙恬', 'market__989': 'TW', 'type__989': 'Equity', 'symbol__990': '5210.TW', 'name__990': '寶碩', 'market__990': 'TW', 'type__990': 'Equity', 'symbol__991': '5209.TW', 'name__991': '新鼎', 'market__991': 'TW', 'type__991': 'Equity', 'symbol__992': '5206.TW', 'name__992': '坤悅', 'market__992': 'TW', 'type__992': 'Equity', 'symbol__993': '5205.TW', 'name__993': '中茂', 'market__993': 'TW', 'type__993': 'Equity', 'symbol__994': '6207.TW', 'name__994': '雷科', 'market__994': 'TW', 'type__994': 'Equity', 'symbol__995': '5272.TW', 'name__995': '笙科', 'market__995': 'TW', 'type__995': 'Equity', 'symbol__996': '5274.TW', 'name__996': '信驊', 'market__996': 'TW', 'type__996': 'Equity', 'symbol__997': '5276.TW', 'name__997': '達輝-KY', 'market__997': 'TW', 'type__997': 'Equity', 'symbol__998': '5278.TW', 'name__998': '尚凡*', 'market__998': 'TW', 'type__998': 'Equity', 'symbol__999': '5348.TW', 'name__999': '正能量智能', 'market__999': 'TW', 'type__999': 'Equity'}]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+2026-05-04 19:04:31 - QuantBot - INFO - ✅ [Startup] 標的池資料庫同步成功
+2026-05-04 19:07:39 - QuantBot - INFO - 🚀 [啟動同步] 正在執行標的池差異比對...
+2026-05-04 19:07:40 - QuantBot - INFO - ✅ 同步成功！本次新增了 3084 筆新掛牌標的。
+2026-05-04 19:07:40 - QuantBot - INFO - ✅ [Startup] 標的池資料庫同步成功
+2026-05-04 19:13:56 - QuantBot - INFO - 🚀 [啟動同步] 正在執行標的池差異比對...
+2026-05-04 19:13:57 - QuantBot - INFO - ℹ️ 資料庫已是最新狀態，無需更新。
+2026-05-04 19:13:57 - QuantBot - INFO - 🚀 [US Sync] 開始同步美股標的...
+2026-05-04 19:13:59 - QuantBot - ERROR - ❌ 美股同步失敗: HTTP Error 403: Forbidden
+Traceback (most recent call last):
+  File "C:\Users\Owner\Desktop\SProject\trading_bot\quant\data_sync.py", line 63, in sync_us_symbols
+    sp500 = pd.read_html(sp500_url)[0]
+  File "C:\Users\Owner\Desktop\SProject\trading_bot\.venv\lib\site-packages\pandas\io\html.py", line 1240, in read_html
+    return _parse(
+  File "C:\Users\Owner\Desktop\SProject\trading_bot\.venv\lib\site-packages\pandas\io\html.py", line 983, in _parse
+    tables = p.parse_tables()
+  File "C:\Users\Owner\Desktop\SProject\trading_bot\.venv\lib\site-packages\pandas\io\html.py", line 249, in parse_tables
+    tables = self._parse_tables(self._build_doc(), self.match, self.attrs)
+  File "C:\Users\Owner\Desktop\SProject\trading_bot\.venv\lib\site-packages\pandas\io\html.py", line 806, in _build_doc
+    raise e
+  File "C:\Users\Owner\Desktop\SProject\trading_bot\.venv\lib\site-packages\pandas\io\html.py", line 785, in _build_doc
+    with get_handle(
+  File "C:\Users\Owner\Desktop\SProject\trading_bot\.venv\lib\site-packages\pandas\io\common.py", line 728, in get_handle
+    ioargs = _get_filepath_or_buffer(
+  File "C:\Users\Owner\Desktop\SProject\trading_bot\.venv\lib\site-packages\pandas\io\common.py", line 384, in _get_filepath_or_buffer
+    with urlopen(req_info) as req:
+  File "C:\Users\Owner\Desktop\SProject\trading_bot\.venv\lib\site-packages\pandas\io\common.py", line 289, in urlopen
+    return urllib.request.urlopen(*args, **kwargs)
+  File "C:\Users\Owner\anaconda3\envs\financeAssist\lib\urllib\request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+  File "C:\Users\Owner\anaconda3\envs\financeAssist\lib\urllib\request.py", line 525, in open
+    response = meth(req, response)
+  File "C:\Users\Owner\anaconda3\envs\financeAssist\lib\urllib\request.py", line 634, in http_response
+    response = self.parent.error(
+  File "C:\Users\Owner\anaconda3\envs\financeAssist\lib\urllib\request.py", line 563, in error
+    return self._call_chain(*args)
+  File "C:\Users\Owner\anaconda3\envs\financeAssist\lib\urllib\request.py", line 496, in _call_chain
+    result = func(*args)
+  File "C:\Users\Owner\anaconda3\envs\financeAssist\lib\urllib\request.py", line 643, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 403: Forbidden
+2026-05-04 19:13:59 - QuantBot - INFO - ✅ [Startup] 標的池資料庫同步成功
+2026-05-04 19:17:29 - QuantBot - INFO - 🚀 [啟動同步] 正在執行標的池差異比對...
+2026-05-04 19:17:31 - QuantBot - INFO - ℹ️ 資料庫已是最新狀態，無需更新。
+2026-05-04 19:17:31 - QuantBot - INFO - 🚀 [US Sync] 開始同步美股標的...
+2026-05-04 19:17:38 - QuantBot - INFO - 📊 共抓到 5934 筆美股候選標的
+2026-05-04 19:17:38 - QuantBot - ERROR - ❌ 美股同步失敗: 'float' object has no attribute 'replace'
+Traceback (most recent call last):
+  File "C:\Users\Owner\Desktop\SProject\trading_bot\quant\data_sync.py", line 110, in sync_us_symbols
+    symbol = symbol.replace(".", "-")
+AttributeError: 'float' object has no attribute 'replace'
+2026-05-04 19:17:39 - QuantBot - INFO - ✅ [Startup] 標的池資料庫同步成功
+2026-05-04 19:20:28 - QuantBot - INFO - 🚀 [啟動同步] 正在執行標的池差異比對...
+2026-05-04 19:20:30 - QuantBot - INFO - ℹ️ 資料庫已是最新狀態，無需更新。
+2026-05-04 19:20:30 - QuantBot - INFO - 🚀 [US Sync] 開始同步美股標的...
+2026-05-04 19:20:41 - QuantBot - INFO - 📊 共抓到 5933 筆美股候選標的
+2026-05-04 19:20:41 - QuantBot - INFO - ✅ 美股新增 5772 筆
+2026-05-04 19:20:41 - QuantBot - INFO - ✅ [Startup] 標的池資料庫同步成功
+2026-05-04 19:28:32 - QuantBot - INFO - 🚀 [啟動同步] 正在執行標的池差異比對...
+2026-05-04 19:28:34 - QuantBot - INFO - ℹ️ 資料庫已是最新狀態，無需更新。
+2026-05-04 19:28:34 - QuantBot - INFO - 🚀 [US Sync] 開始同步美股標的...
+2026-05-04 19:28:39 - QuantBot - INFO - 📊 共抓到 5933 筆美股候選標的
+2026-05-04 19:28:39 - QuantBot - INFO - ℹ️ 美股已是最新
+2026-05-04 19:28:39 - QuantBot - INFO - ✅ [Startup] 標的池資料庫同步成功

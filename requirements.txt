@@ -1,0 +1,17 @@
+# Discord Bot 框架
+discord.py==2.3.2
+python-dotenv==1.0.1
+
+# 資料庫與 ORM
+SQLAlchemy==2.0.29
+# postgres
+psycopg2-binary==2.9.9
+
+# 數據處理與量化金融 API
+pandas==2.2.2
+FinMind==1.6.0
+yfinance==0.2.37
+ta==0.11.0
+
+# 圖表繪製 (用於回測結果輸出)
+matplotlib==3.8.4
